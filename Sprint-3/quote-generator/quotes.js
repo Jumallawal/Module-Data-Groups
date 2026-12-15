@@ -491,3 +491,23 @@ const quotes = [
 ];
 
 // call pickFromArray with the quotes array to check you get a random quote
+
+let currentQuote = null;
+
+function displayRandomQuote() {
+  const selectedQuote = pickFromArray(quotes);
+  const quote =
+    selectedQuote === currentQuote
+      ? quotes[(quotes.indexOf(currentQuote) + 1) % quotes.length]
+      : selectedQuote;
+
+  currentQuote = quote;
+  document.getElementById("quote").textContent = quote.quote;
+  document.getElementById("author").textContent = quote.author;
+}
+
+document
+  .getElementById("new-quote")
+  .addEventListener("click", displayRandomQuote);
+
+displayRandomQuote();
