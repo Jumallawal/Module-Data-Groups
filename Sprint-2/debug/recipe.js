@@ -10,6 +10,11 @@ const recipe = {
   ingredients: ["olive oil", "tomatoes", "salt", "pepper"],
 };
 
+// Issue: interpolating the whole recipe object prints "[object Object]" instead of its ingredients.
 console.log(`${recipe.title} serves ${recipe.serves}
-  ingredients:
-${recipe}`);
+  ingredients:`);
+
+for (const ingredient of recipe.ingredients) {
+  console.log(ingredient);
+}
+// Change made: print the title and serving count, then loop over ingredients to log each on its own line.

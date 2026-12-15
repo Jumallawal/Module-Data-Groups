@@ -11,6 +11,8 @@ const author = {
   alive: true,
 };
 
-for (const value of author) {
+// Issue: plain objects are not iterable, so for...of cannot loop over author directly.
+for (const value of Object.values(author)) {
   console.log(value);
 }
+// Change made: Object.values(author) provides an iterable array of the object's property values.
