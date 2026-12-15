@@ -26,6 +26,7 @@ function ringAlarm() {
 function setAlarm() {
   if (countdownInterval !== null) {
     window.clearInterval(countdownInterval);
+    countdownInterval = null;
   }
 
   document.body.classList.remove("alarm-active");
@@ -39,6 +40,11 @@ function setAlarm() {
       : 0;
 
   updateTimeRemaining();
+
+  if (remainingSeconds === 0) {
+    ringAlarm();
+    return;
+  }
 
   countdownInterval = window.setInterval(() => {
     remainingSeconds -= 1;
